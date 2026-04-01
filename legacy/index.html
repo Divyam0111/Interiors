@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumière Interiors – Luxury interior design studio crafting breathtaking living spaces with a calming, cinematic touch." />
+  <meta property="og:title" content="Lumière Interiors | Design Your Space, Define Your Life" />
+  <meta property="og:description" content="Premium interior design studio built on elegance, calm, and purposeful beauty." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <title>Lumière Interiors | Design Your Space, Define Your Life</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Lenis Smooth Scroll CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js" defer></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ======================== CURSOR ======================== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ======================== LOADER ======================== -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <span class="loader-brand">Lumière</span>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ======================== NAVBAR ======================== -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">Lumière <span>Interiors</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#blog">Journal</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ======================== HERO ======================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="assets/images/hero_bg.jpg">
+        <source src="assets/videos/7578552-uhd_3840_2160_30fps.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal-up">Est. 2018 · Premium Interiors</p>
+      <h1 class="hero-headline reveal-up">Design Your Space,<br /><em>Define Your Life</em></h1>
+      <p class="hero-sub reveal-up">We craft breathtaking spaces that speak your language — calm, intentional, and deeply personal.</p>
+      <div class="hero-actions reveal-up">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#experience" class="btn btn-ghost">Explore Designs</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ======================== MARQUEE ======================== -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <span>Living Rooms</span>&nbsp;·&nbsp;
+      <span>Bedrooms</span>&nbsp;·&nbsp;
+      <span>Home Offices</span>&nbsp;·&nbsp;
+      <span>Luxury Spaces</span>&nbsp;·&nbsp;
+      <span>Kitchens</span>&nbsp;·&nbsp;
+      <span>Bespoke Design</span>&nbsp;·&nbsp;
+      <span>Living Rooms</span>&nbsp;·&nbsp;
+      <span>Bedrooms</span>&nbsp;·&nbsp;
+      <span>Home Offices</span>&nbsp;·&nbsp;
+      <span>Luxury Spaces</span>&nbsp;·&nbsp;
+      <span>Kitchens</span>&nbsp;·&nbsp;
+      <span>Bespoke Design</span>&nbsp;·&nbsp;
+    </div>
+  </div>
+
+  <!-- ======================== FEATURED PROJECTS ======================== -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">Featured Work</p>
+        <h2 class="section-title">Spaces We've <em>Transformed</em></h2>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs reveal-up" id="filterTabs">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="living">Living Room</button>
+        <button class="filter-btn" data-filter="bedroom">Bedroom</button>
+        <button class="filter-btn" data-filter="office">Office</button>
+        <button class="filter-btn" data-filter="luxury">Luxury</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid" id="projectsGrid">
+        <div class="project-card reveal-up" data-category="living" data-index="0">
+          <div class="project-img-wrap">
+            <img src="assets/images/project_living_room.jpg" alt="The Serene Living Room" loading="lazy" />
+            <div class="project-overlay">
+              <span class="project-tag">Living Room</span>
+              <h3>The Serene Villa</h3>
+              <p>Mumbai, 2024</p>
+              <button class="project-view" onclick="openLightbox(0)">View Project →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal-up" data-category="bedroom" data-index="1">
+          <div class="project-img-wrap">
+            <img src="assets/images/project_bedroom.jpg" alt="The Calm Bedroom" loading="lazy" />
+            <div class="project-overlay">
+              <span class="project-tag">Bedroom</span>
+              <h3>Azure Dream Suite</h3>
+              <p>Bangalore, 2024</p>
+              <button class="project-view" onclick="openLightbox(1)">View Project →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal-up" data-category="office" data-index="2">
+          <div class="project-img-wrap">
+            <img src="assets/images/project_office.jpg" alt="Premium Home Office" loading="lazy" />
+            <div class="project-overlay">
+              <span class="project-tag">Office</span>
+              <h3>Focused Flow Studio</h3>
+              <p>Delhi, 2023</p>
+              <button class="project-view" onclick="openLightbox(2)">View Project →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card project-card--wide reveal-up" data-category="luxury" data-index="3">
+          <div class="project-img-wrap">
+            <img src="assets/images/project_luxury.jpg" alt="Luxury Penthouse Space" loading="lazy" />
+            <div class="project-overlay">
+              <span class="project-tag">Luxury</span>
+              <h3>The Penthouse Edition</h3>
+              <p>Dubai, 2025</p>
+              <button class="project-view" onclick="openLightbox(3)">View Project →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== ABOUT ======================== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal-left">
+          <img src="assets/images/about_image.jpg" alt="Our design studio" loading="lazy" />
+          <div class="about-badge">
+            <span class="badge-num">12+</span>
+            <span class="badge-label">Years of Craft</span>
+          </div>
+        </div>
+        <div class="about-content reveal-right">
+          <p class="section-eyebrow">Our Story</p>
+          <h2 class="section-title">Where Function<br /><em>Meets Beauty</em></h2>
+          <p class="about-body">At Lumière Interiors, we believe a home is the most personal canvas. We don't just design rooms — we curate experiences. Every texture, every light, every corner is considered with intention, patience, and artistry.</p>
+          <p class="about-body">Our studio brings together architects, stylists, and storytellers to create spaces that feel as alive as the people who inhabit them.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-num">240+</span>
+              <span class="stat-label">Projects Completed</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">18</span>
+              <span class="stat-label">Design Awards</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">98%</span>
+              <span class="stat-label">Client Delight</span>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary">Work With Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SERVICES ======================== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">What We Do</p>
+        <h2 class="section-title">Our <em>Expertise</em></h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="3" stroke="currentColor" stroke-width="2"/><path d="M4 16h40" stroke="currentColor" stroke-width="2"/><path d="M16 16v24" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Interior Design</h3>
+          <p>Full-scope design services from concept to completion. Residential, commercial, and hospitality spaces crafted with intention.</p>
+          <a href="#contact" class="service-link">Explore →</a>
+        </div>
+
+        <div class="service-card reveal-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 42L24 8l18 34H6z" stroke="currentColor" stroke-width="2"/><path d="M17 42V28h14v14" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Renovation & Build</h3>
+          <p>We manage end-to-end renovations — structural changes, material sourcing, and interior finishing with precision and care.</p>
+          <a href="#contact" class="service-link">Explore →</a>
+        </div>
+
+        <div class="service-card reveal-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2"/><path d="M24 14v10l7 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Design Consultation</h3>
+          <p>A focused 2-hour session where our lead designer helps you unlock the potential of your existing space with actionable guidance.</p>
+          <a href="#contact" class="service-link">Explore →</a>
+        </div>
+
+        <div class="service-card reveal-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/><rect x="26" y="8" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/><rect x="8" y="26" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/><rect x="26" y="26" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Furniture Curation</h3>
+          <p>Bespoke and sourced furniture selection — we curate pieces that complement your space with the perfect balance of form and comfort.</p>
+          <a href="#contact" class="service-link">Explore →</a>
+        </div>
+
+        <div class="service-card reveal-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="20" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 42c0-8.837 7.163-14 16-14s16 5.163 16 14" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Personal Styling</h3>
+          <p>Art, décor, textiles and lighting — the finishing details that make a room feel uniquely yours, curated to your lifestyle.</p>
+          <a href="#contact" class="service-link">Explore →</a>
+        </div>
+
+        <div class="service-card reveal-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 38V20l14-12 14 12v18H10z" stroke="currentColor" stroke-width="2"/><rect x="18" y="28" width="12" height="10" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Smart Home Integration</h3>
+          <p>Seamlessly weave smart lighting, climate, and automation into your design for a living experience that responds to you.</p>
+          <a href="#contact" class="service-link">Explore →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== EXPERIENCE (HORIZONTAL SCROLL) ======================== -->
+  <section class="experience" id="experience">
+    <div class="experience-header container reveal-up">
+      <p class="section-eyebrow">The Experience</p>
+      <h2 class="section-title">A Cinematic<br /><em>Walkthrough</em></h2>
+      <p class="experience-sub">Scroll horizontally to journey through some of our most breathtaking spaces.</p>
+    </div>
+    <div class="h-scroll-wrapper" id="hScrollWrapper">
+      <div class="h-scroll-track" id="hScrollTrack">
+        <div class="h-slide">
+          <img src="assets/images/project_living_room.jpg" alt="Living Room Experience" loading="lazy" />
+          <div class="h-slide-label"><span>01</span><p>The Serene Villa</p></div>
+        </div>
+        <div class="h-slide">
+          <img src="assets/images/project_luxury.jpg" alt="Luxury Experience" loading="lazy" />
+          <div class="h-slide-label"><span>02</span><p>The Penthouse Edition</p></div>
+        </div>
+        <div class="h-slide">
+          <img src="assets/images/project_bedroom.jpg" alt="Bedroom Experience" loading="lazy" />
+          <div class="h-slide-label"><span>03</span><p>Azure Dream Suite</p></div>
+        </div>
+        <div class="h-slide">
+          <img src="assets/images/project_office.jpg" alt="Office Experience" loading="lazy" />
+          <div class="h-slide-label"><span>04</span><p>Focused Flow Studio</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TESTIMONIALS ======================== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">Client Stories</p>
+        <h2 class="section-title">Words That<br /><em>Move Us</em></h2>
+      </div>
+      <div class="testimonials-slider" id="testimonialsSlider">
+        <div class="testimonial-card active">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Lumière transformed our apartment into something we never imagined possible. Every morning feels like waking up in a luxury hotel. The team understood our vision better than we did.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AR</div>
+            <div class="author-info">
+              <strong>Arjun Rawal</strong>
+              <span>Architect, Mumbai</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Working with Lumière was a seamless, joyful experience from start to finish. The attention to detail — from lighting angles to textile choices — is simply unmatched.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SP</div>
+            <div class="author-info">
+              <strong>Sana Priya</strong>
+              <span>Entrepreneur, Bangalore</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Our penthouse was a blank canvas. Lumière painted it into a masterpiece. Professional, aesthetic, and deeply human — they made the process as beautiful as the result.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">KM</div>
+            <div class="author-info">
+              <strong>Kavitha Menon</strong>
+              <span>Creative Director, Dubai</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-controls">
+        <button class="t-btn" id="tPrev" aria-label="Previous">←</button>
+        <div class="t-dots" id="tDots">
+          <span class="t-dot active"></span>
+          <span class="t-dot"></span>
+          <span class="t-dot"></span>
+        </div>
+        <button class="t-btn" id="tNext" aria-label="Next">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== BEFORE / AFTER ======================== -->
+  <section class="before-after" id="beforeAfter">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">Transformations</p>
+        <h2 class="section-title">Before &amp; <em>After</em></h2>
+        <p class="ba-sub">Drag the slider to reveal the transformation.</p>
+      </div>
+      <div class="ba-wrapper reveal-up" id="baWrapper">
+        <div class="ba-before">
+          <img src="assets/images/project_office.jpg" alt="Before renovation" loading="lazy" />
+          <span class="ba-label">Before</span>
+        </div>
+        <div class="ba-after" id="baAfter">
+          <img src="assets/images/project_living_room.jpg" alt="After renovation" loading="lazy" />
+          <span class="ba-label">After</span>
+        </div>
+        <div class="ba-handle" id="baHandle">
+          <div class="ba-handle-circle">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 12H16M8 12L5 9M8 12L5 15M16 12L19 9M16 12L19 15" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== BLOG ======================== -->
+  <section class="blog" id="blog">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">The Journal</p>
+        <h2 class="section-title">Inspiration &amp;<br /><em>Perspectives</em></h2>
+      </div>
+      <div class="blog-grid">
+        <article class="blog-card blog-card--featured reveal-left">
+          <div class="blog-img-wrap">
+            <img src="assets/images/blog_trends.jpg" alt="Design trends 2025" loading="lazy" />
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Trends</span>
+            <h3>The Rise of Japandi: Why This Hybrid Style Defines 2025 Interiors</h3>
+            <p>Japandi — the marriage of Japanese minimalism and Scandinavian warmth — is redefining how we think about home as sanctuary.</p>
+            <a href="#" class="blog-read">Read Article →</a>
+          </div>
+        </article>
+
+        <article class="blog-card reveal-right">
+          <div class="blog-img-wrap">
+            <img src="assets/images/blog_color.jpg" alt="Color trends" loading="lazy" />
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Color</span>
+            <h3>Olive, Sky &amp; Stone: The Palette That Calms Every Room</h3>
+            <p>Discover why earth tones and sky blues are the new neutrals for elevated living spaces.</p>
+            <a href="#" class="blog-read">Read Article →</a>
+          </div>
+        </article>
+
+        <article class="blog-card reveal-right">
+          <div class="blog-img-wrap">
+            <img src="assets/images/about_image.jpg" alt="Design consultation" loading="lazy" />
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Process</span>
+            <h3>How One Consultation Changed Everything: Our Design Discovery Method</h3>
+            <p>A single session can unlock your home's potential. Here's how our designers guide you through the process.</p>
+            <a href="#" class="blog-read">Read Article →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CTA BANNER ======================== -->
+  <section class="cta-banner" id="contact">
+    <div class="cta-bg">
+      <img src="assets/images/hero_bg.jpg" alt="" loading="lazy" />
+      <div class="cta-overlay"></div>
+    </div>
+    <div class="container cta-content reveal-up">
+      <p class="section-eyebrow light">Ready to Begin?</p>
+      <h2 class="cta-title">Let's Build Your<br /><em>Dream Space</em></h2>
+      <p class="cta-body">Schedule a free 30-minute discovery call with our lead designer and take the first step toward your dream home.</p>
+      <form class="cta-form" id="ctaForm">
+        <input type="email" placeholder="Your email address" class="cta-input" id="ctaEmail" required />
+        <button type="submit" class="btn btn-primary">Book Free Call</button>
+      </form>
+      <p class="cta-note">No commitment. Just a conversation about your vision.</p>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Lumière <span>Interiors</span></a>
+        <p>Designing spaces that breathe, inspire, and endure. Based in Mumbai, working worldwide.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram" class="social-link">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="Pinterest" class="social-link">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.19-.77 1.27-5.38 1.27-5.38s-.32-.65-.32-1.6c0-1.5.87-2.62 1.95-2.62.92 0 1.37.69 1.37 1.52 0 .93-.59 2.32-.9 3.61-.26 1.08.54 1.96 1.6 1.96 1.92 0 3.2-2.48 3.2-5.41 0-2.23-1.51-3.79-3.67-3.79-2.5 0-3.97 1.87-3.97 3.81 0 .75.29 1.57.65 2.01.07.09.08.17.06.26-.07.27-.22.86-.25.98-.04.16-.13.19-.3.12-1.12-.52-1.82-2.16-1.82-3.47 0-2.82 2.05-5.41 5.91-5.41 3.1 0 5.51 2.21 5.51 5.16 0 3.08-1.94 5.56-4.63 5.56-.9 0-1.75-.47-2.04-1.02l-.56 2.07c-.2.77-.74 1.73-1.1 2.32.83.26 1.7.4 2.61.4 5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="social-link">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2"/><path d="M7 10v7M7 7v.01M12 17v-4c0-1.1.9-2 2-2s2 .9 2 2v4M12 10v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#blog">Journal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Interior Design</a></li>
+          <li><a href="#services">Renovation</a></li>
+          <li><a href="#services">Consultation</a></li>
+          <li><a href="#services">Furniture Curation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@lumiereinteriors.in">hello@lumiereinteriors.in</a></li>
+          <li><a href="tel:+919820000000">+91 98200 00000</a></li>
+          <li>Studio 14, Bandra West<br>Mumbai, 400050</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Lumière Interiors. All rights reserved.</p>
+      <p>Crafted with intention &amp; elegance.</p>
+    </div>
+  </footer>
+
+  <!-- ======================== LIGHTBOX ======================== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">←</button>
+    <div class="lightbox-img-wrap">
+      <img src="" alt="" id="lightboxImg" />
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">→</button>
+  </div>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
